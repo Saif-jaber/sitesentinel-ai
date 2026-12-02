@@ -16,7 +16,6 @@ Person and PPE detection, multi-object tracking, conservative missing-PPE eviden
 [![Status](https://img.shields.io/badge/status-research%20prototype-orange)](#limitations-and-responsible-use)
 [![Report](https://img.shields.io/badge/report-PDF-red)](SiteSentinel_AI_Technical_Report.pdf)
 [![GitHub last commit](https://img.shields.io/github/last-commit/Saif-jaber/sitesentinel-ai)](https://github.com/Saif-jaber/sitesentinel-ai/commits/main)
-[![GitHub stars](https://img.shields.io/github/stars/Saif-jaber/sitesentinel-ai?style=social)](https://github.com/Saif-jaber/sitesentinel-ai/stargazers)
 
 [Overview](#overview) · [Features](#key-features) · [Architecture](#architecture) · [Results](#results) · [Datasets](#datasets) · [Getting Started](#getting-started) · [Training](#training) · [Limitations](#limitations-and-responsible-use)
 
