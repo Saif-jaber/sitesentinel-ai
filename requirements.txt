@@ -1,0 +1,23 @@
+# Python 3.12.3
+# The recorded runs used torch 2.14.1+cu130 and torchvision 0.29.1+cu130.
+# Install the CUDA 13 wheels first if you need that exact build.
+
+ultralytics==8.4.203
+torch==2.14.1
+torchvision==0.29.1
+opencv-python==5.0.0.93
+numpy==2.5.4
+pandas==3.1.1
+streamlit==1.67.0
+altair==6.3.0
+starlette==1.10.0
+uvicorn==0.54.0
+python-multipart==0.0.33
+httpx==0.28.1
+pillow==13.0.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+psutil==7.2.2
+lap==0.5.14
+pyarrow==26.0.1
+watchdog==7.1.0

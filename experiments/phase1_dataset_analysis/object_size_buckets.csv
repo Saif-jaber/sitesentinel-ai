@@ -1,0 +1,10 @@
+split,class_id,class_name,small,medium,large,total
+train,0,helmet,7885,12158,5382,25425
+train,1,head,2461,1203,15,3679
+train,2,vest,101,1975,8275,10351
+val,0,helmet,2112,3206,1475,6793
+val,1,head,787,353,4,1144
+val,2,vest,35,516,2186,2737
+test,0,helmet,2139,3379,1421,6939
+test,1,head,655,307,0,962
+test,2,vest,42,593,2326,2961

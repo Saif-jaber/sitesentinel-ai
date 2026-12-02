@@ -1,0 +1,75 @@
+SiteSentinel setup
+
+Tested on Windows with Python 3.12.3. The recorded runs used torch 2.14.1+cu130 on an RTX 4070 Laptop GPU. The app also runs on CPU, just slower.
+
+1. Unzip the folder somewhere you can write to. Keep the subfolders together, since the app finds its models relative to this root.
+
+2. Install Python 3.12 first if the machine does not have it. Then create the environment from the folder root:
+
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install --upgrade pip
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+If you need the exact CUDA 13 build from the report, install the matching torch and torchvision wheels before the requirements line. For CPU, the plain pip install is enough.
+
+3. Streamlit console:
+
+    .\.venv\Scripts\streamlit.exe run streamlit_app.py
+
+Open http://localhost:8501.
+
+4. React dashboard:
+
+    start_dashboard.cmd
+
+That script expects .venv and npm in this environment. It installs the npm packages if needed, builds the frontend, and starts the API at http://127.0.0.1:8000. If npm is not available, use the Streamlit console in step 3 or the API command below. A built frontend is already in frontend/dist. To run the frontend in dev mode instead, use:
+
+    npm --prefix frontend run dev
+
+To start the API without rebuilding:
+
+    .\.venv\Scripts\python.exe -m backend.server
+
+5. Check the install:
+
+    .\.venv\Scripts\python.exe -m unittest discover -s tests -t tests
+
+You should see 109 tests and OK.
+
+What is in the zip
+
+Code, Streamlit pages, backend, frontend source and built files, model weights including the clean retrained PPE checkpoint, the test suite, dataset manifests and split files, sample outputs including the strict clean PPE retrain and evaluation, and the report figures (including figs 30-31).
+
+What is not in the zip
+
+Raw dataset images and labels are several gigabytes, so only manifests, split lists, YAML configs, and attribution notes are included. Retraining needs the original source datasets downloaded again.
+
+Reproducing the recorded runs
+
+These commands need the original raw datasets. Download them and edit the path line in the dataset YAMLs under datasets/ first. Run every command from the folder root. The recorded baseline run directory is bundled, so the retrain commands use a fresh --name instead of reusing it.
+
+    .\.venv\Scripts\python.exe train.py --check-only --name baseline_retrain
+    .\.venv\Scripts\python.exe train.py --name baseline_retrain
+    .\.venv\Scripts\python.exe -B scripts\final_test_evaluation.py
+    .\.venv\Scripts\python.exe -B scripts\final_ppe_test_comparison.py
+    .\.venv\Scripts\python.exe scripts\phase7_evaluation.py --skip-val --standard-conf 0.001 --operational-conf 0.25
+    .\.venv\Scripts\python.exe scripts\phase8_independent_testing.py
+    .\.venv\Scripts\python.exe scripts\phase9_robustness.py
+    .\.venv\Scripts\python.exe scripts\phase11_generalization.py
+    .\.venv\Scripts\python.exe scripts\phase12_person_recovery.py
+    .\.venv\Scripts\python.exe scripts\generate_report_figures.py
+
+Bundled checkpoint SHA-256 hashes (verify with Get-FileHash <path> -Algorithm SHA256):
+
+    yolov8n.pt  F59B3D833E2FF32E194B5BB8E08D211DC7C5BDF144B90D2C8412C47CCFC83B36
+    yolo11n.pt  0EBBC80D4A7680D14987A577CD21342B65ECFD94632BD9A8DA63AE6417644EE1
+    runs/site_sentinel/yolov8n_ppe_clean/weights/best.pt  78F56AF04499DE195BE7203F9A866BAFCCDF79987D0D9F991E379056E02BE2B0
+    runs/site_sentinel/yolo11n_ppe_clean/weights/best.pt  8CB7A36A4E2B2A0D7781499C601ADB7A3EF1AF83339CA28114981E5531BBA5DA
+
+The running app uses runs/site_sentinel/yolov8n_ppe_clean/weights/best.pt as the PPE model and yolov8n.pt as the person model.
+
+If you rerun training or the held-out evaluation, edit the path line in the dataset YAMLs under datasets/ so it points at your copy. Those lines still name the original machine. The running app does not read them.
+
+Limits to keep in mind
+
+Alerts are potential missing-PPE observations, not confirmed violations. Track and worker IDs are machine-assigned candidates. There is no human-labelled accuracy set for the demo videos, so do not report precision or recall on them. Live cameras, RTSP, edge devices, and real-time operation are not supported.

@@ -1,0 +1,195 @@
+{
+  "dataset": "ppe",
+  "root": "C:\\Users\\vlctus\\OneDrive\\Desktop\\Pattern\\Project2\\datasets\\ppe",
+  "yaml": "C:\\Users\\vlctus\\OneDrive\\Desktop\\Pattern\\Project2\\datasets\\ppe\\data.yaml",
+  "class_names": [
+    "helmet",
+    "head",
+    "vest"
+  ],
+  "scene_indices": {
+    "helmet": 0,
+    "head": 1,
+    "vest": 2,
+    "novest": null,
+    "nohelmet": null
+  },
+  "notes": [],
+  "totals": {
+    "images": 15500,
+    "objects": 60991,
+    "class_counts": [
+      39157,
+      5785,
+      16049
+    ],
+    "class_percentages": [
+      64.201,
+      9.485,
+      26.314
+    ],
+    "imbalance_ratio_max_over_min": 6.769,
+    "issues": 0
+  },
+  "splits": {
+    "train": {
+      "images": 9999,
+      "label_files": 9999,
+      "matched_label_files": 9999,
+      "objects": 39455,
+      "empty_label_files": 27,
+      "missing_label_images": 0,
+      "orphan_labels": 0,
+      "unreadable_images": 0,
+      "class_counts": [
+        25425,
+        3679,
+        10351
+      ],
+      "class_image_counts": [
+        8500,
+        603,
+        5687
+      ],
+      "mean_objects_per_image": 3.945894589458946,
+      "median_objects_per_image": 2.0,
+      "max_objects_per_image": 40,
+      "object_size_buckets": {
+        "helmet": {
+          "small": 7885,
+          "medium": 12158,
+          "large": 5382
+        },
+        "head": {
+          "small": 2461,
+          "medium": 1203,
+          "large": 15
+        },
+        "vest": {
+          "small": 101,
+          "medium": 1975,
+          "large": 8275
+        }
+      },
+      "data_quality": {
+        "invalid_lines": 0,
+        "invalid_class_ids": 0,
+        "invalid_boxes": 0,
+        "out_of_bounds": 0,
+        "duplicate_lines": 0,
+        "conflicting_boxes": 0
+      },
+      "potential_scenes": {
+        "head_without_helmet": 264,
+        "any_object_without_helmet": 1472,
+        "any_object_without_vest": 4285
+      }
+    },
+    "val": {
+      "images": 2750,
+      "label_files": 2750,
+      "matched_label_files": 2750,
+      "objects": 10674,
+      "empty_label_files": 14,
+      "missing_label_images": 0,
+      "orphan_labels": 0,
+      "unreadable_images": 0,
+      "class_counts": [
+        6793,
+        1144,
+        2737
+      ],
+      "class_image_counts": [
+        2312,
+        172,
+        1532
+      ],
+      "mean_objects_per_image": 3.8814545454545453,
+      "median_objects_per_image": 2.0,
+      "max_objects_per_image": 29,
+      "object_size_buckets": {
+        "helmet": {
+          "small": 2112,
+          "medium": 3206,
+          "large": 1475
+        },
+        "head": {
+          "small": 787,
+          "medium": 353,
+          "large": 4
+        },
+        "vest": {
+          "small": 35,
+          "medium": 516,
+          "large": 2186
+        }
+      },
+      "data_quality": {
+        "invalid_lines": 0,
+        "invalid_class_ids": 0,
+        "invalid_boxes": 0,
+        "out_of_bounds": 0,
+        "duplicate_lines": 0,
+        "conflicting_boxes": 0
+      },
+      "potential_scenes": {
+        "head_without_helmet": 91,
+        "any_object_without_helmet": 424,
+        "any_object_without_vest": 1204
+      }
+    },
+    "test": {
+      "images": 2751,
+      "label_files": 2751,
+      "matched_label_files": 2751,
+      "objects": 10862,
+      "empty_label_files": 8,
+      "missing_label_images": 0,
+      "orphan_labels": 0,
+      "unreadable_images": 0,
+      "class_counts": [
+        6939,
+        962,
+        2961
+      ],
+      "class_image_counts": [
+        2339,
+        145,
+        1584
+      ],
+      "mean_objects_per_image": 3.948382406397674,
+      "median_objects_per_image": 3.0,
+      "max_objects_per_image": 68,
+      "object_size_buckets": {
+        "helmet": {
+          "small": 2139,
+          "medium": 3379,
+          "large": 1421
+        },
+        "head": {
+          "small": 655,
+          "medium": 307,
+          "large": 0
+        },
+        "vest": {
+          "small": 42,
+          "medium": 593,
+          "large": 2326
+        }
+      },
+      "data_quality": {
+        "invalid_lines": 0,
+        "invalid_class_ids": 0,
+        "invalid_boxes": 0,
+        "out_of_bounds": 0,
+        "duplicate_lines": 0,
+        "conflicting_boxes": 0
+      },
+      "potential_scenes": {
+        "head_without_helmet": 64,
+        "any_object_without_helmet": 404,
+        "any_object_without_vest": 1159
+      }
+    }
+  }
+}

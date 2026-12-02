@@ -1,0 +1,17 @@
+class,helmet,head,vest
+--- train ---,,,
+helmet,8500,339,4479
+head,339,603,0
+vest,4479,0,5687
+--- val ---,,,
+helmet,2312,81,1199
+head,81,172,0
+vest,1199,0,1532
+--- test ---,,,
+helmet,2339,81,1244
+head,81,145,0
+vest,1244,0,1584
+--- overall ---,,,
+helmet,13151,501,6922
+head,501,920,0
+vest,6922,0,8803

@@ -1,0 +1,46 @@
+# Datasets (raw images/labels are public and far too large to commit)
+datasets/
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Generated outputs (annotated videos, JSON results, dashboard runs)
+outputs/
+*.mp4
+*.avi
+*.mov
+
+# Training runs: keep only model weights and small summaries
+runs/**
+!runs/**/
+!runs/**/weights/
+!runs/**/weights/**
+!runs/**/args.yaml
+!runs/**/results.csv
+
+# Logs
+*.log
+
+# Node / frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

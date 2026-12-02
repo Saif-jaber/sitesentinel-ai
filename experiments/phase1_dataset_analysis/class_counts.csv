@@ -1,0 +1,10 @@
+split,class_id,class_name,instances,percent_of_split_objects,images_containing_class
+train,0,helmet,25425,64.4405,8500
+train,1,head,3679,9.3245,603
+train,2,vest,10351,26.235,5687
+val,0,helmet,6793,63.6406,2312
+val,1,head,1144,10.7176,172
+val,2,vest,2737,25.6417,1532
+test,0,helmet,6939,63.8833,2339
+test,1,head,962,8.8566,145
+test,2,vest,2961,27.2602,1584
